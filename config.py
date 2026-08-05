@@ -3,9 +3,18 @@ Configuration and constants for the Pixel 10 Pro Google One Gemini Bot.
 """
 
 import os
+from pathlib import Path
+
+# Load .env file nếu tồn tại (ưu tiên file .env cùng thư mục)
+try:
+    from dotenv import load_dotenv
+    _env_path = Path(__file__).parent / ".env"
+    load_dotenv(dotenv_path=_env_path)
+except ImportError:
+    pass  # python-dotenv chưa cài, dùng biến môi trường hệ thống
 
 # ── Telegram ──────────────────────────────────────────────────────────────────
-TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TELEGRAM_BOT_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "").strip()
 
 # ── Device specs – Google Pixel 10 Pro (Android 16) ──────────────────────────
 DEVICE_MODEL = "Pixel 10 Pro"
@@ -34,7 +43,8 @@ USER_AGENT_TEMPLATES = [
 ]
 
 # ── Google URLs ───────────────────────────────────────────────────────────────
-GMAIL_LOGIN_URL = "https://accounts.google.com/signin/v2/identifier"
+GMAIL_LOGIN_URL     = "https://accounts.google.com/signin/v2/identifier"
+GMAIL_LOGIN_URL_ALT = "https://accounts.google.com/v3/signin/identifier"   # URL dự phòng
 GOOGLE_ONE_URL = "https://one.google.com/"
 GOOGLE_ONE_OFFERS_URL = "https://one.google.com/about/plans"
 
@@ -52,10 +62,10 @@ GEMINI_OFFER_KEYWORDS = [
 ]
 
 # ── Selenium / WebDriver ──────────────────────────────────────────────────────
-WEBDRIVER_TIMEOUT = 30          # seconds – explicit wait
+WEBDRIVER_TIMEOUT = 45          # tăng lên 45s để Google login kịp load
 IMPLICIT_WAIT = 10              # seconds
-PAGE_LOAD_TIMEOUT = 60          # seconds
-HEADLESS = True                 # always headless on Replit
+PAGE_LOAD_TIMEOUT = 90          # tăng lên 90s cho trang Google One
+HEADLESS = True                 # chạy ẩn nền (headless) theo đúng README
 
 # ── Session storage ───────────────────────────────────────────────────────────
 # In-memory dict keyed by Telegram chat_id.
